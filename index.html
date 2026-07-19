@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Hello World - Fantastic</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+      position: relative;
+      overflow: hidden;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* Animated background particles */
+    #particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    /* Floating orbs */
+    .orb {
+      position: absolute;
+      border-radius: 50%;
+      z-index: 0;
+    }
+
+    .orb-1 {
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(255,107,107,0.3) 0%, transparent 70%);
+      top: 10%;
+      left: 10%;
+      animation: float 8s ease-in-out infinite;
+    }
+
+    .orb-2 {
+      width: 200px;
+      height: 200px;
+      background: radial-gradient(circle, rgba(78,205,196,0.3) 0%, transparent 70%);
+      bottom: 15%;
+      right: 15%;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    .orb-3 {
+      width: 150px;
+      height: 150px;
+      background: radial-gradient(circle, rgba(255,209,102,0.2) 0%, transparent 70%);
+      top: 50%;
+      right: 10%;
+      animation: float 12s ease-in-out infinite 2s;
+    }
+
+    /* Main content card */
+    .card {
+      position: relative;
+      z-index: 10;
+      text-align: center;
+      padding: 60px 80px;
+      background: rgba(255,255,255,0.05);
+      backdrop-filter: blur(20px);
+      border-radius: 30px;
+      border: 1px solid rgba(255,255,255,0.1);
+      box-shadow: 0 25px 50px rgba(0,0,0,0.3), 0 0 100px rgba(78,205,196,0.1);
+      max-width: 600px;
+    }
+
+    /* Glowing icon */
+    .icon-box {
+      width: 80px;
+      height: 80px;
+      margin: 0 auto 30px;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 40px rgba(78,205,196,0.4);
+      animation: pulse 3s ease-in-out infinite;
+    }
+
+    .icon-box svg {
+      width: 40px;
+      height: 40px;
+    }
+
+    /* Title with gradient text */
+    h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      margin: 0 0 10px 0;
+      background: linear-gradient(90deg, #ff6b6b, #ffd166, #06d6a0, #118ab2, #073b4c);
+      background-size: 300% 300%;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      animation: gradientShift 6s ease infinite;
+      letter-spacing: -2px;
+    }
+
+    /* Subtitle */
+    .subtitle {
+      font-size: 1.2rem;
+      color: rgba(255,255,255,0.7);
+      margin: 0 0 40px 0;
+      font-weight: 300;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+    }
+
+    /* Interactive button */
+    .magic-btn {
+      padding: 16px 48px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: white;
+      background: linear-gradient(135deg, #ff6b6b, #4ecdc4);
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 10px 30px rgba(78,205,196,0.3);
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+      letter-spacing: 1px;
+    }
+
+    .magic-btn span {
+      position: relative;
+      z-index: 2;
+    }
+
+    .btn-glow {
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+      transition: left 0.5s;
+    }
+
+    .magic-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 15px 40px rgba(78,205,196,0.5);
+    }
+
+    .magic-btn:hover .btn-glow {
+      left: 100%;
+    }
+
+    /* Stats row */
+    .stats {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin-top: 40px;
+      padding-top: 30px;
+      border-top: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .stat-item {
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+
+    .stat-value.red { color: #ff6b6b; }
+    .stat-value.teal { color: #4ecdc4; }
+    .stat-value.yellow { color: #ffd166; }
+
+    .stat-label {
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.5);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      margin-top: 5px;
+    }
+
+    /* Footer */
+    .footer {
+      position: relative;
+      z-index: 10;
+      margin-top: 30px;
+      color: rgba(255,255,255,0.3);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+
+    /* Animations */
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.05); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 40px rgba(78,205,196,0.4); }
+      50% { transform: scale(1.05); box-shadow: 0 0 60px rgba(78,205,196,0.6); }
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes particle {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 1; }
+      100% { transform: translateY(-10vh) scale(1); opacity: 0; }
+    }
+
+    /* Burst particle */
+    .burst-particle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .card {
+        padding: 40px 30px;
+        margin: 20px;
+      }
+      h1 {
+        font-size: 2.5rem;
+      }
+      .stats {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Particles container -->
+  <div id="particles"></div>
+
+  <!-- Floating orbs -->
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="orb orb-3"></div>
+
+  <!-- Main content card -->
+  <div class="card">
+    <!-- Glowing icon -->
+    <div class="icon-box">
+      <svg viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+        <path d="M2 17l10 5 10-5"/>
+        <path d="M2 12l10 5 10-5"/>
+      </svg>
+    </div>
+
+    <!-- Title -->
+    <h1>Hello World</h1>
+
+    <!-- Subtitle -->
+    <p class="subtitle">Welcome to the Future</p>
+
+    <!-- Interactive button -->
+    <button class="magic-btn" id="magicBtn">
+      <span>✨ Make Magic</span>
+      <div class="btn-glow"></div>
+    </button>
+
+    <!-- Stats row -->
+    <div class="stats">
+      <div class="stat-item">
+        <div class="stat-value red">∞</div>
+        <div class="stat-label">Possibilities</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value teal">0ms</div>
+        <div class="stat-label">Latency</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-value yellow">100%</div>
+        <div class="stat-label">Awesome</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <div class="footer">Crafted with 💜 by Kimi</div>
+
+  <script>
+    // Create floating particles
+    const particlesContainer = document.getElementById('particles');
+    const colors = ['#ff6b6b', '#4ecdc4', '#ffd166', '#06d6a0', '#118ab2'];
+
+    for (let i = 0; i < 50; i++) {
+      const particle = document.createElement('div');
+      const size = Math.random() * 4 + 2;
+      particle.style.cssText = `
+        position: absolute;
+        width: ${size}px;
+        height: ${size}px;
+        background: ${colors[Math.floor(Math.random() * colors.length)]};
+        border-radius: 50%;
+        left: ${Math.random() * 100}%;
+        animation: particle ${Math.random() * 10 + 10}s linear infinite;
+        animation-delay: ${Math.random() * 10}s;
+        opacity: 0;
+        box-shadow: 0 0 ${size * 2}px ${colors[Math.floor(Math.random() * colors.length)]};
+      `;
+      particlesContainer.appendChild(particle);
+    }
+
+    // Button click burst effect
+    const btn = document.getElementById('magicBtn');
+    const btnText = btn.querySelector('span');
+
+    btn.addEventListener('click', () => {
+      // Create burst effect
+      for (let i = 0; i < 20; i++) {
+        const burst = document.createElement('div');
+        burst.className = 'burst-particle';
+        const angle = (Math.PI * 2 * i) / 20;
+        const velocity = 100 + Math.random() * 100;
+        burst.style.background = colors[Math.floor(Math.random() * colors.length)];
+        burst.style.left = '50%';
+        burst.style.top = '50%';
+        btn.appendChild(burst);
+
+        const tx = Math.cos(angle) * velocity;
+        const ty = Math.sin(angle) * velocity;
+
+        burst.animate([
+          { transform: 'translate(-50%, -50%) scale(1)', opacity: 1 },
+          { transform: `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(0)`, opacity: 0 }
+        ], {
+          duration: 800,
+          easing: 'cubic-bezier(0, .9, .57, 1)'
+        }).onfinish = () => burst.remove();
+      }
+
+      btnText.textContent = '✨ Magic Happened!';
+      setTimeout(() => {
+        btnText.textContent = '✨ Make Magic';
+      }, 2000);
+    });
+  </script>
+</body>
+</html>
